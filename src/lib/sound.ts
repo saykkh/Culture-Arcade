@@ -29,78 +29,131 @@ interface TrackPattern {
   bassWave: OscillatorType
   leadGain: number
   bassGain: number
-  // MIDI note numbers (0 = rest) for 16 steps
+  // Eight bars of eighth notes; 0 is a rest. Each bar has a matching major triad.
   leadNotes: readonly number[]
-  bassNotes: readonly number[]
-  hihatPattern: readonly number[]
+  chords: readonly (readonly [number, number, number])[]
 }
 
+const C: readonly [number, number, number] = [60, 64, 67]
+const F: readonly [number, number, number] = [65, 69, 72]
+const G: readonly [number, number, number] = [67, 71, 74]
+const D: readonly [number, number, number] = [62, 66, 69]
+const A: readonly [number, number, number] = [69, 73, 76]
+
 const TRACK_PATTERNS: Record<Exclude<ArcadeBgmTrack, 'none'>, TrackPattern> = {
-  // Bright welcoming 8-bit attract-mode arcade theme on Landing page
+  // Original major-key melodies with a question/answer phrase and a tonic ending.
   landing: {
-    bpm: 132,
-    leadWave: 'square',
-    bassWave: 'triangle',
-    leadGain: 0.028,
-    bassGain: 0.045,
-    leadNotes: [72, 76, 79, 84, 79, 76, 72, 0, 74, 77, 81, 86, 84, 79, 76, 74],
-    bassNotes: [48, 0, 48, 55, 53, 0, 53, 60, 50, 0, 50, 57, 55, 0, 43, 47],
-    hihatPattern: [1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1],
-  },
-  // Funky neon arcade lounge groove in Lobby & Leaderboard
-  lobby: {
-    bpm: 122,
-    leadWave: 'triangle',
-    bassWave: 'triangle',
-    leadGain: 0.032,
-    bassGain: 0.048,
-    leadNotes: [76, 0, 79, 81, 79, 76, 72, 74, 76, 0, 84, 83, 79, 76, 74, 0],
-    bassNotes: [45, 45, 0, 52, 48, 48, 0, 55, 53, 53, 0, 60, 55, 0, 50, 52],
-    hihatPattern: [1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1],
-  },
-  // Focused rhythmic cyber-rain synth pulse for Acid Rain Typing
-  typing: {
-    bpm: 128,
-    leadWave: 'sine',
-    bassWave: 'triangle',
-    leadGain: 0.03,
-    bassGain: 0.044,
-    leadNotes: [79, 76, 72, 76, 81, 77, 72, 77, 83, 79, 74, 79, 84, 79, 76, 72],
-    bassNotes: [48, 48, 60, 48, 53, 53, 65, 53, 55, 55, 67, 55, 48, 55, 60, 55],
-    hihatPattern: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-  },
-  // Playful bouncy chiptune hop for Word Snake
-  snake: {
     bpm: 136,
     leadWave: 'square',
     bassWave: 'triangle',
-    leadGain: 0.025,
-    bassGain: 0.046,
-    leadNotes: [72, 0, 76, 0, 79, 81, 79, 0, 77, 0, 74, 0, 76, 79, 72, 0],
-    bassNotes: [48, 55, 52, 55, 48, 55, 52, 55, 50, 57, 53, 57, 48, 55, 48, 0],
-    hihatPattern: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0],
+    leadGain: 0.024,
+    bassGain: 0.04,
+    chords: [C, F, G, C, F, C, G, C],
+    leadNotes: [
+      76, 0, 79, 79, 84, 79, 76, 0,
+      77, 0, 81, 81, 84, 81, 77, 0,
+      79, 83, 86, 0, 86, 84, 83, 79,
+      84, 0, 79, 76, 74, 76, 72, 0,
+      81, 84, 89, 0, 88, 86, 84, 81,
+      79, 84, 88, 0, 86, 84, 79, 76,
+      79, 0, 83, 86, 84, 83, 81, 79,
+      76, 79, 84, 0, 84, 0, 72, 0,
+    ],
   },
-  // Heroic galactic space-shooter arpeggio for Value Target Shooter
-  shooter: {
-    bpm: 138,
-    leadWave: 'sawtooth',
-    bassWave: 'square',
-    leadGain: 0.022,
-    bassGain: 0.034,
-    leadNotes: [69, 76, 81, 76, 72, 79, 84, 79, 74, 81, 86, 81, 76, 83, 88, 83],
-    bassNotes: [45, 45, 45, 57, 48, 48, 48, 60, 50, 50, 50, 62, 52, 52, 40, 52],
-    hihatPattern: [1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1],
+  // Easygoing, sunny lobby bounce with room between phrases.
+  lobby: {
+    bpm: 132,
+    leadWave: 'triangle',
+    bassWave: 'triangle',
+    leadGain: 0.042,
+    bassGain: 0.038,
+    chords: [C, F, C, G, F, G, C, C],
+    leadNotes: [
+      76, 0, 79, 0, 81, 79, 76, 0,
+      77, 81, 84, 0, 81, 0, 77, 0,
+      76, 79, 84, 0, 79, 76, 74, 72,
+      74, 0, 79, 83, 86, 0, 83, 79,
+      81, 0, 84, 81, 77, 0, 81, 84,
+      83, 0, 86, 83, 79, 81, 83, 79,
+      84, 0, 79, 76, 79, 0, 76, 74,
+      72, 76, 79, 0, 84, 0, 0, 0,
+    ],
   },
-  // Energetic 146 BPM Mario-Kart / Sonic style turbo dash theme for C.O.R.E. Booster Run!
-  runner: {
-    bpm: 146,
+  // Bell-like C-major call and response keeps typing light and rhythmic.
+  typing: {
+    bpm: 140,
+    leadWave: 'triangle',
+    bassWave: 'triangle',
+    leadGain: 0.04,
+    bassGain: 0.036,
+    chords: [C, G, F, C, F, C, G, C],
+    leadNotes: [
+      84, 79, 76, 79, 84, 0, 76, 0,
+      83, 79, 74, 79, 86, 0, 83, 0,
+      81, 77, 72, 77, 84, 0, 81, 0,
+      79, 76, 72, 76, 84, 79, 76, 0,
+      77, 81, 84, 89, 88, 86, 84, 81,
+      76, 79, 84, 88, 86, 84, 79, 76,
+      74, 79, 83, 86, 84, 83, 81, 79,
+      76, 79, 84, 0, 79, 76, 72, 0,
+    ],
+  },
+  // Playful bouncy chiptune hop for Word Snake
+  snake: {
+    bpm: 144,
     leadWave: 'square',
     bassWave: 'triangle',
-    leadGain: 0.027,
-    bassGain: 0.048,
-    leadNotes: [76, 79, 84, 88, 86, 84, 79, 0, 77, 81, 86, 89, 88, 84, 79, 76],
-    bassNotes: [48, 60, 48, 60, 52, 64, 52, 64, 53, 65, 53, 65, 55, 67, 43, 55],
-    hihatPattern: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    leadGain: 0.022,
+    bassGain: 0.038,
+    chords: [C, F, C, G, F, G, C, C],
+    leadNotes: [
+      72, 0, 76, 79, 76, 0, 79, 0,
+      77, 0, 81, 84, 81, 0, 84, 0,
+      79, 0, 84, 79, 76, 79, 72, 0,
+      74, 0, 79, 83, 81, 79, 74, 0,
+      81, 84, 81, 77, 84, 0, 81, 0,
+      83, 86, 83, 79, 86, 0, 83, 0,
+      84, 79, 76, 0, 79, 76, 72, 0,
+      76, 79, 84, 79, 72, 0, 0, 0,
+    ],
+  },
+  // G-major fanfare; soft pulse replaces the former minor sawtooth drone.
+  shooter: {
+    bpm: 148,
+    leadWave: 'square',
+    bassWave: 'triangle',
+    leadGain: 0.021,
+    bassGain: 0.038,
+    chords: [G, C, D, G, C, G, D, G],
+    leadNotes: [
+      79, 0, 83, 86, 83, 79, 86, 0,
+      84, 0, 88, 84, 79, 76, 79, 0,
+      81, 0, 86, 90, 88, 86, 81, 0,
+      83, 86, 91, 0, 86, 83, 79, 0,
+      84, 88, 91, 88, 84, 79, 76, 0,
+      83, 86, 91, 86, 83, 81, 79, 0,
+      81, 86, 90, 86, 88, 86, 81, 78,
+      79, 83, 86, 0, 91, 0, 79, 0,
+    ],
+  },
+  // D-major racing theme, with an ascending answer and a cheerful home cadence.
+  runner: {
+    bpm: 156,
+    leadWave: 'square',
+    bassWave: 'triangle',
+    leadGain: 0.023,
+    bassGain: 0.04,
+    chords: [D, G, A, D, G, D, A, D],
+    leadNotes: [
+      78, 81, 86, 0, 86, 81, 78, 0,
+      79, 83, 86, 91, 90, 86, 83, 0,
+      81, 85, 88, 0, 90, 88, 85, 81,
+      86, 81, 78, 81, 86, 0, 78, 0,
+      83, 86, 91, 0, 90, 88, 86, 83,
+      81, 86, 90, 0, 88, 86, 81, 78,
+      81, 85, 88, 85, 90, 88, 85, 81,
+      78, 81, 86, 90, 86, 0, 74, 0,
+    ],
   },
 }
 
@@ -161,42 +214,78 @@ function scheduleBgmStep(): void {
   if (!ctx || ctx.state !== 'running') return
 
   const pat = TRACK_PATTERNS[desiredBgmTrack]
-  const stepSec = 60 / pat.bpm / 4 // 16th-note step
-  const idx = bgmStepIndex % 16
-  bgmStepIndex = (bgmStepIndex + 1) % 16
+  const stepSec = 60 / pat.bpm / 2 // Eighth notes leave room for the melody to sing.
+  const idx = bgmStepIndex % pat.leadNotes.length
+  bgmStepIndex = (bgmStepIndex + 1) % pat.leadNotes.length
+  const beat = idx % 8
+  const chord = pat.chords[Math.floor(idx / 8)]!
 
   const leadMidi = pat.leadNotes[idx] ?? 0
   if (leadMidi > 0) {
     playTone(ctx, midiToFreq(leadMidi), 0, stepSec * 0.82, pat.leadWave, pat.leadGain)
+    // A quiet upper partial gives the softer triangle leads a toy-bell sparkle.
+    if (pat.leadWave === 'triangle') {
+      playTone(ctx, midiToFreq(leadMidi + 12), 0, stepSec * 0.45, 'sine', 0.006)
+    }
   }
 
-  const bassMidi = pat.bassNotes[idx] ?? 0
+  const root = chord[0] - 12
+  const fifth = chord[2] - 12
+  const bassMidi = [root, 0, fifth, root + 12, root, 0, fifth, 0][beat]!
   if (bassMidi > 0) {
-    playTone(ctx, midiToFreq(bassMidi), 0, stepSec * 0.9, pat.bassWave, pat.bassGain)
+    playTone(ctx, midiToFreq(bassMidi), 0, stepSec * 0.65, pat.bassWave, pat.bassGain)
   }
 
-  if (pat.hihatPattern[idx]) {
-    const src = ctx.createBufferSource()
-    src.buffer = ensureNoiseBuffer(ctx)
-    const filter = ctx.createBiquadFilter()
-    filter.type = 'highpass'
-    filter.frequency.setValueAtTime(6500, ctx.currentTime)
-    const gain = ctx.createGain()
-    gain.gain.setValueAtTime(0.012, ctx.currentTime)
-    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.032)
-    src.connect(filter)
-    filter.connect(gain)
-    gain.connect(ctx.destination)
-    src.start(ctx.currentTime)
-    src.stop(ctx.currentTime + 0.035)
+  // Short offbeat major chords and a light backbeat give every game a playful bounce.
+  if (beat % 2 === 1) {
+    for (const note of chord) {
+      playTone(ctx, midiToFreq(note), 0, stepSec * 0.55, 'triangle', 0.009)
+    }
   }
+  if (beat === 0 || beat === 4) playBgmKick(ctx)
+  if (beat === 2 || beat === 6) {
+    playBgmNoise(ctx, 1800, 0.014, 0.045)
+    playTone(ctx, 185, 0, 0.045, 'triangle', 0.012)
+  }
+  playBgmNoise(ctx, 7200, beat % 2 === 0 ? 0.005 : 0.008, 0.025)
+}
+
+function playBgmNoise(ctx: AudioContext, frequency: number, peak: number, duration: number): void {
+  const src = ctx.createBufferSource()
+  src.buffer = ensureNoiseBuffer(ctx)
+  const filter = ctx.createBiquadFilter()
+  filter.type = 'highpass'
+  filter.frequency.setValueAtTime(frequency, ctx.currentTime)
+  const gain = ctx.createGain()
+  gain.gain.value = 0
+  gain.gain.setValueAtTime(peak, ctx.currentTime)
+  gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration)
+  src.connect(filter)
+  filter.connect(gain)
+  gain.connect(ctx.destination)
+  src.start(ctx.currentTime)
+  src.stop(ctx.currentTime + duration)
+}
+
+function playBgmKick(ctx: AudioContext): void {
+  const osc = ctx.createOscillator()
+  const gain = ctx.createGain()
+  gain.gain.value = 0
+  osc.frequency.setValueAtTime(150, ctx.currentTime)
+  osc.frequency.exponentialRampToValueAtTime(65, ctx.currentTime + 0.075)
+  gain.gain.setValueAtTime(0.045, ctx.currentTime)
+  gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.1)
+  osc.connect(gain)
+  gain.connect(ctx.destination)
+  osc.start(ctx.currentTime)
+  osc.stop(ctx.currentTime + 0.11)
 }
 
 function restartBgmLoop(): void {
   stopBgmTimer()
   if (typeof window === 'undefined' || desiredBgmTrack === 'none') return
   const pat = TRACK_PATTERNS[desiredBgmTrack]
-  const stepMs = Math.round((60 / pat.bpm / 4) * 1000)
+  const stepMs = Math.round((60 / pat.bpm / 2) * 1000)
   bgmStepIndex = 0
   bgmTimerId = window.setInterval(scheduleBgmStep, stepMs)
 }
@@ -254,6 +343,7 @@ function playTone(
 ): void {
   const osc = ctx.createOscillator()
   const gain = ctx.createGain()
+  gain.gain.value = 0
   osc.type = type
   osc.frequency.setValueAtTime(freq, ctx.currentTime + startOffsetSec)
   gain.gain.setValueAtTime(0.0001, ctx.currentTime + startOffsetSec)
